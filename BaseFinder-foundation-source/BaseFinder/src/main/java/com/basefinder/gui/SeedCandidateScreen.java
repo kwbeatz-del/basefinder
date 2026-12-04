@@ -4,6 +4,8 @@ import com.basefinder.config.BaseFinderConfig;
 import com.basefinder.config.ConfigManager;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
@@ -30,6 +32,8 @@ public final class SeedCandidateScreen extends Screen {
         addDrawableChild(seedInput);
         addDrawableChild(ButtonWidget.builder(Text.literal("Add candidate"), b -> addCandidate())
                 .dimensions(left + 260, 58, 100, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Open SeedCrackerX"), b -> openSeedCracker())
+                .dimensions(left, 82, 360, 20).build());
 
         List<Long> candidates = new ArrayList<>(ConfigManager.get().seedCandidates);
         int y = 92;
@@ -44,6 +48,14 @@ public final class SeedCandidateScreen extends Screen {
         }
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), b -> close())
                 .dimensions(width / 2 - 100, height - 32, 200, 20).build());
+    }
+
+    private void openSeedCracker() {
+        if (!FabricLoader.getInstance().isModLoaded("seedcrackerx")) {
+            status = "SeedCrackerX is not installed. Install the official 1.21.11 build alongside BaseFinder.";
+            return;
+        }
+        if (client != null) client.setScreen(new ChatScreen("/seedcracker gui", true));
     }
 
     private void addCandidate() {
@@ -77,7 +89,7 @@ public final class SeedCandidateScreen extends Screen {
         context.drawCenteredTextWithShadow(textRenderer, Text.literal(status), width / 2, 40, 0xFFCC55);
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.literal("Saved candidates: " + ConfigManager.get().seedCandidates.size()
-                        + " | This is a candidate notebook, not an automatic seed cracker."),
+                        + " | " + (FabricLoader.getInstance().isModLoaded("seedcrackerx") ? "SeedCrackerX detected." : "SeedCrackerX not detected.")),
                 width / 2, height - 52, 0xAAAAAA);
         super.render(context, mouseX, mouseY, delta);
     }
