@@ -1,6 +1,7 @@
 package com.basefinder;
 
 import com.basefinder.config.ConfigManager;
+import com.basefinder.gui.BaseFinderHud;
 import com.basefinder.controls.KeybindManager;
 import com.basefinder.database.DiscoveryManager;
 import com.basefinder.notifications.SoundManager;
@@ -16,6 +17,7 @@ public class BaseFinderClient implements ClientModInitializer {
         DiscoveryManager.load();
         SoundManager.registerSounds();
         ClientChunkScanner.register();
+        BaseFinderHud.register();
         KeybindManager.register();
     }
 }
