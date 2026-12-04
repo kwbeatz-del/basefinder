@@ -6,6 +6,8 @@ import com.basefinder.controls.MasterToggle;
 import com.basefinder.database.Discovery;
 import com.basefinder.database.DiscoveryManager;
 import com.basefinder.notifications.DiscoveryNotifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.world.chunk.ChunkStatus;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.block.Block;
@@ -46,7 +48,7 @@ public final class ClientChunkScanner {
 
     private static void onChunkLoad(ClientWorld world, WorldChunk chunk) {
         BaseFinderConfig config = ConfigManager.get();
-        if (!MasterToggle.isActive() || !config.terrainScanner) return;
+        if (!MasterToggle.isActive() || !anyScannerEnabled(config)) return;
 
         String key = key(world, chunk);
         if (QUEUED_KEYS.contains(key) || PENDING.size() >= MAX_PENDING_CHUNKS) return;
@@ -72,7 +74,7 @@ public final class ClientChunkScanner {
         }
 
         BaseFinderConfig config = ConfigManager.get();
-        if (!config.terrainScanner || !config.suspicionScoring) {
+        if (!anyScannerEnabled(config)) {
             clearQueue();
             return;
         }
@@ -81,6 +83,11 @@ public final class ClientChunkScanner {
         while (budget-- > 0 && !PENDING.isEmpty()) {
             ScanTask task = PENDING.peek();
             if (task == null) return;
+            if (MinecraftClient.getInstance().world != task.world) {
+                PENDING.remove();
+                QUEUED_KEYS.remove(task.key);
+                continue;
+            }
 
             if (task.nextY >= task.maxY) {
                 PENDING.remove();
@@ -96,6 +103,28 @@ public final class ClientChunkScanner {
                 PENDING.remove();
                 QUEUED_KEYS.remove(task.key);
                 task.finish();
+            }
+        }
+    }
+
+    private static boolean anyScannerEnabled(BaseFinderConfig config) {
+        return config.terrainScanner || config.structureDetector || config.portalTracker;
+    }
+
+    /** Queues only chunks already present in the client cache; false prevents chunk requests/generation. */
+    public static void refreshLoadedChunks() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.world == null || !MasterToggle.isActive()) return;
+        BaseFinderConfig config = ConfigManager.get();
+        if (!anyScannerEnabled(config)) return;
+        int centerX = mc.player == null ? 0 : mc.player.getChunkPos().x;
+        int centerZ = mc.player == null ? 0 : mc.player.getChunkPos().z;
+        int radius = Math.max(2, Math.min(8, mc.options.getClampedViewDistance()));
+        for (int z = centerZ - radius; z <= centerZ + radius; z++) {
+            for (int x = centerX - radius; x <= centerX + radius; x++) {
+                if (PENDING.size() >= MAX_PENDING_CHUNKS) return;
+                WorldChunk chunk = mc.world.getChunkManager().getChunk(x, z, ChunkStatus.FULL, false);
+                if (chunk != null) onChunkLoad(mc.world, chunk);
             }
         }
     }
@@ -197,13 +226,13 @@ public final class ClientChunkScanner {
             BaseFinderConfig config = ConfigManager.get();
             String dimension = world.getRegistryKey().getValue().toString();
 
-            if (config.suspicionScoring && cropCount >= 8) {
+            if (config.terrainScanner && config.suspicionScoring && cropCount >= 8) {
                 record(SuspicionEngine.Observation.CROP_FARM, cropX, cropY, cropZ, cropCount);
             }
-            if (config.suspicionScoring && lightCount >= 12) {
+            if (config.terrainScanner && config.suspicionScoring && lightCount >= 12) {
                 record(SuspicionEngine.Observation.ARTIFICIAL_LIGHTING, lightX, lightY, lightZ, lightCount);
             }
-            if (config.suspicionScoring && pathCount >= 12) {
+            if (config.terrainScanner && config.suspicionScoring && pathCount >= 12) {
                 record(SuspicionEngine.Observation.PLAYER_PATH, pathX, pathY, pathZ, pathCount);
             }
             if (config.portalTracker && portalCount >= 1) {
@@ -224,6 +253,7 @@ public final class ClientChunkScanner {
             Discovery discovery = DiscoveryManager.addObservation(
                     x, y, z, world.getRegistryKey().getValue().toString(), observation);
             DiscoveryNotifier.evaluate(discovery);
+            if (observation == SuspicionEngine.Observation.PORTAL_INFRASTRUCTURE) PortalTracker.observe(discovery);
         }
     }
 
@@ -244,7 +274,9 @@ public final class ClientChunkScanner {
                 || block == Blocks.BARREL || block == Blocks.CRAFTING_TABLE || block == Blocks.FURNACE
                 || block == Blocks.BLAST_FURNACE || block == Blocks.SMOKER || block == Blocks.ANVIL
                 || block == Blocks.BREWING_STAND || block == Blocks.ENCHANTING_TABLE
-                || block == Blocks.SHULKER_BOX || block == Blocks.WHITE_BED;
+                || block == Blocks.SHULKER_BOX || block == Blocks.WHITE_BED
+                || Registries.BLOCK.getId(block).getPath().endsWith("_shulker_box")
+                || Registries.BLOCK.getId(block).getPath().endsWith("_bed");
     }
 
     private static boolean isPlayerBuildMaterial(Block block) {
