@@ -52,12 +52,18 @@ A client-only mod cannot read a Paper server's private seed from a supported cli
 
 Official companion project: https://github.com/19MisterX98/SeedcrackerX
 
+## Verification results
+
+- GitHub Actions run `47389352120` completed successfully on branch head `50069b9bf6789ac50eb0695d727f196b60f3220b`.
+- `clean build` completed successfully, including `compileJava`, `remapJar`, `compileTestJava`, and `test`.
+- JUnit tests passed for default weight reachability, distinct/repeated evidence, scoring disabled, and score cap.
+- CI uploaded artifact `basefinder-1.21.11` (artifact ID `15868378750`) containing `basefinder-0.1.0.jar` and `basefinder-0.1.0-sources.jar`.
+- Downloaded JAR inspected: contains the Fabric metadata, scanner, scoring engine, portal tracker, settings/discovery screens, HUD, screenshot capture, sounds, and language file. The main class bytecode is Java 21 (class-file major version 65); ZIP integrity checks passed.
+- Main JAR SHA-256: `952c11a4940f5bcbd1e42ab4ce97a09bc07a154d91548d20a6bb99f451f88adb`.
+
 ## Remaining verification
 
-1. Confirm the latest GitHub Actions clean build and unit-test run is green on the current branch head.
-2. Fix every CI failure and rerun until the current head is green.
-3. Review the packaged JAR contents and verify the expected artifact path.
-4. Perform in-game validation on Minecraft 1.21.11 with Fabric API 0.141.4 and the target client setup.
-5. Validate scanner false positives, queue behavior, HUD rendering, screen layout, screenshots, alerts, persistence, and portal pairing on a test world before using on BossSMP.
+1. Perform in-game validation on Minecraft 1.21.11 with Fabric API 0.141.4 and the target client setup.
+2. Validate scanner false positives, queue behavior, HUD rendering, screen layout, screenshots, alerts, persistence, and portal pairing on a test world before using on BossSMP.
 
-A green CI result proves compilation and automated tests only. It does not prove that heuristics reliably find bases on a live Paper server.
+A green CI result proves compilation, remapping, and automated tests only. It does not prove that heuristics reliably find bases on a live Paper server. Live BossSMP testing has not been performed.
