@@ -1,6 +1,8 @@
 package com.basefinder.controls;
 
 import com.basefinder.config.BaseFinderConfig;
+import com.basefinder.gui.DiscoveryScreen;
+import com.basefinder.gui.SettingsScreen;
 import com.basefinder.config.ConfigManager;
 import com.basefinder.database.Discovery;
 import com.basefinder.database.DiscoveryManager;
@@ -61,10 +63,10 @@ public final class KeybindManager {
         while (toggleHud.wasPressed()) {
             cfg.hudVisible = !cfg.hudVisible;
             ConfigManager.save();
-            msg(mc, "BaseFinder HUD: " + (cfg.hudVisible ? "on" : "off") + " (HUD rendering arrives in a later stage)");
+            msg(mc, "BaseFinder HUD: " + (cfg.hudVisible ? "on" : "off"));
         }
-        while (openMenu.wasPressed()) msg(mc, "BaseFinder menu: not implemented yet (later stage)");
-        while (openDatabase.wasPressed()) msg(mc, "Discovery database screen: not implemented yet (later stage)");
+        while (openMenu.wasPressed()) mc.setScreen(new SettingsScreen(mc.currentScreen));
+        while (openDatabase.wasPressed()) mc.setScreen(new DiscoveryScreen(mc.currentScreen));
         while (testSound.wasPressed()) SoundManager.playTest();
         while (saveLocation.wasPressed()) saveCurrentLocation(mc);
     }
