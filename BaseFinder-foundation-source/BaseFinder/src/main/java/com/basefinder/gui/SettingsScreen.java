@@ -1,0 +1,118 @@
+package com.basefinder.gui;
+
+import com.basefinder.config.BaseFinderConfig;
+import com.basefinder.config.ConfigManager;
+import com.basefinder.notifications.SoundManager;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.text.Text;
+
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
+public final class SettingsScreen extends Screen {
+    private final Screen parent;
+    private final BaseFinderConfig config = ConfigManager.get();
+
+    public SettingsScreen(Screen parent) {
+        super(Text.literal("BaseFinder Settings"));
+        this.parent = parent;
+    }
+
+    @Override
+    protected void init() {
+        int left = width / 2 - 190;
+        int right = width / 2 + 10;
+        int y = 48;
+        addToggle(left, y, "Terrain scanner", () -> config.terrainScanner, v -> config.terrainScanner = v);
+        addToggle(left, y += 25, "Structure detector", () -> config.structureDetector, v -> config.structureDetector = v);
+        addToggle(left, y += 25, "Portal tracker", () -> config.portalTracker, v -> config.portalTracker = v);
+        addToggle(left, y += 25, "Suspicion scoring", () -> config.suspicionScoring, v -> config.suspicionScoring = v);
+        addToggle(left, y += 25, "Radar HUD", () -> config.radar, v -> config.radar = v);
+        y = 48;
+        addToggle(right, y, "Candidate seed analysis", () -> config.seedAnalysis, v -> config.seedAnalysis = v);
+        addToggle(right, y += 25, "Evidence screenshots", () -> config.evidenceCamera, v -> config.evidenceCamera = v);
+        addToggle(right, y += 25, "Investigation history", () -> config.investigationHistory, v -> config.investigationHistory = v);
+        addToggle(right, y += 25, "Sound notifications", () -> config.soundNotifications, v -> config.soundNotifications = v);
+        addToggle(right, y += 25, "Visual alerts", () -> config.visualAlert, v -> config.visualAlert = v);
+
+        int controlY = 190;
+        addDrawableChild(ButtonWidget.builder(Text.literal("Alert threshold: " + config.soundMinScore + "  [-]"), b -> {
+            config.soundMinScore = Math.max(0, config.soundMinScore - 5);
+            config.sanitize(); ConfigManager.save(); clearAndInit();
+        }).dimensions(left, controlY, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Alert threshold: " + config.soundMinScore + "  [+]"), b -> {
+            config.soundMinScore = Math.min(100, config.soundMinScore + 5);
+            config.sanitize(); ConfigManager.save(); clearAndInit();
+        }).dimensions(left + 190, controlY, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Very high: " + config.veryHighScore + "  [-]"), b -> {
+            config.veryHighScore = Math.max(config.soundMinScore, config.veryHighScore - 5);
+            config.sanitize(); ConfigManager.save(); clearAndInit();
+        }).dimensions(left, controlY + 25, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Very high: " + config.veryHighScore + "  [+]"), b -> {
+            config.veryHighScore = Math.min(100, config.veryHighScore + 5);
+            config.sanitize(); ConfigManager.save(); clearAndInit();
+        }).dimensions(left + 190, controlY + 25, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Sound: " + config.highSound + " (cycle)"), b -> {
+            config.highSound = nextSound(config.highSound);
+            config.veryHighSound = nextSound(config.veryHighSound);
+            ConfigManager.save(); clearAndInit();
+        }).dimensions(left, controlY + 50, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Volume: " + Math.round(config.soundVolume * 100) + "%  [-]"), b -> {
+            config.soundVolume = Math.max(0f, config.soundVolume - 0.1f);
+            ConfigManager.save(); clearAndInit();
+        }).dimensions(left + 190, controlY + 50, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Volume: " + Math.round(config.soundVolume * 100) + "%  [+]"), b -> {
+            config.soundVolume = Math.min(1f, config.soundVolume + 0.1f);
+            ConfigManager.save(); clearAndInit();
+        }).dimensions(left, controlY + 75, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Test alert sound"), b -> SoundManager.playTest())
+                .dimensions(left + 190, controlY + 75, 185, 20).build());
+
+        addDrawableChild(ButtonWidget.builder(Text.literal("Close"), b -> close())
+                .dimensions(width / 2 - 100, height - 32, 200, 20).build());
+    }
+
+    private void addToggle(int x, int y, String label, Supplier<Boolean> getter, Consumer<Boolean> setter) {
+        addDrawableChild(ButtonWidget.builder(Text.literal(label + ": " + (getter.get() ? "ON" : "OFF")), b -> {
+            setter.accept(!getter.get());
+            ConfigManager.save();
+            clearAndInit();
+        }).dimensions(x, y, 185, 20).build());
+    }
+
+    private static String nextSound(String current) {
+        return switch (current) {
+            case "BASEFINDER_PING" -> "BASEFINDER_DOUBLE";
+            case "BASEFINDER_DOUBLE" -> "VANILLA_XP";
+            default -> "BASEFINDER_PING";
+        };
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context, mouseX, mouseY, delta);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 18, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer,
+                Text.literal("Rebind all BaseFinder keys in Options > Controls > BaseFinder"),
+                width / 2, 34, 0xAAAAAA);
+        context.drawTextWithShadow(textRenderer, Text.literal("Scoring weights (click +/- to adjust):"), width / 2 - 190, 300, 0xFFFFFF);
+        int i = 0;
+        for (Map.Entry<String, Integer> entry : config.weights.entrySet()) {
+            final String key = entry.getKey();
+            int x = width / 2 - 190 + (i % 2) * 200;
+            int y = 316 + (i / 2) * 22;
+            context.drawTextWithShadow(textRenderer, Text.literal(key + ": " + entry.getValue()), x, y + 5, 0xDDDDDD);
+            i++;
+        }
+        super.render(context, mouseX, mouseY, delta);
+    }
+
+    @Override
+    public void close() {
+        ConfigManager.save();
+        if (client != null) client.setScreen(parent);
+    }
+}
