@@ -15,6 +15,11 @@ class SuspicionEngineTest {
     }
 
     @Test
+    void defaultWeightsCanReachVeryHighThreshold() {
+        assertEquals(100, ConfigManager.get().weights.values().stream().mapToInt(Integer::intValue).sum());
+    }
+
+    @Test
     void distinctEvidenceContributesItsWeightOnce() {
         Discovery discovery = new Discovery();
         discovery.evidence.add("UNUSUAL_ARRANGEMENT");
