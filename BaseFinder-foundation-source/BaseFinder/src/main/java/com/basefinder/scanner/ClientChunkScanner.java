@@ -129,7 +129,7 @@ public final class ClientChunkScanner {
             this.chunk = chunk;
             this.key = key;
             this.minY = world.getBottomY();
-            this.maxY = world.getTopY();
+            this.maxY = world.getBottomY() + world.getHeight();
             this.nextY = minY;
         }
 
