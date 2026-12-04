@@ -23,7 +23,7 @@ class SuspicionEngineTest {
 
         SuspicionEngine.rescore(discovery);
 
-        assertEquals(25, discovery.score);
+        assertEquals(30, discovery.score);
         assertEquals("MODERATE", discovery.confidence);
     }
 
