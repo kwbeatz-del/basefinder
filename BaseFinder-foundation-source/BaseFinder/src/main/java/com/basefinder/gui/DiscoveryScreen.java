@@ -8,7 +8,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.client.util.ScreenshotRecorder;
+
 import net.minecraft.text.Text;
 
 import java.util.Comparator;
@@ -96,11 +96,8 @@ public final class DiscoveryScreen extends Screen {
             mc.player.sendMessage(Text.literal("BaseFinder: evidence screenshots are disabled in settings."), true);
             return;
         }
-        ScreenshotRecorder.saveScreenshot(mc.runDirectory, mc.getFramebuffer(), message -> {
-            d.screenshot = message.getString();
-            DiscoveryManager.save();
-            if (mc.player != null) mc.player.sendMessage(Text.literal("BaseFinder: screenshot captured and linked to discovery " + d.id), true);
-        });
+        EvidenceCapture.request(d);
+        mc.setScreen(parent);
     }
 
     @Override
