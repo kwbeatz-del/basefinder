@@ -7,7 +7,12 @@ version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 
-repositories {}
+// Declare project dependency repositories explicitly. Plugin-management repositories in
+// settings.gradle are only for resolving Gradle plugins, not project dependencies.
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -22,8 +27,8 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.encoding = "UTF-8"
-    it.options.release = 21
+    options.encoding = "UTF-8"
+    options.release = 21
 }
 
 java {
