@@ -58,21 +58,24 @@ public final class SettingsScreen extends Screen {
             config.veryHighScore = Math.min(100, config.veryHighScore + 5);
             config.sanitize(); ConfigManager.save(); clearAndInit();
         }).dimensions(left + 190, controlY + 25, 185, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Sound: " + config.highSound + " (cycle)"), b -> {
+        addDrawableChild(ButtonWidget.builder(Text.literal("High sound: " + config.highSound), b -> {
             config.highSound = nextSound(config.highSound);
-            config.veryHighSound = nextSound(config.veryHighSound);
             ConfigManager.save(); clearAndInit();
         }).dimensions(left, controlY + 50, 185, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Very high sound: " + config.veryHighSound), b -> {
+            config.veryHighSound = nextSound(config.veryHighSound);
+            ConfigManager.save(); clearAndInit();
+        }).dimensions(left + 190, controlY + 50, 185, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Volume: " + Math.round(config.soundVolume * 100) + "%  [-]"), b -> {
             config.soundVolume = Math.max(0f, config.soundVolume - 0.1f);
             ConfigManager.save(); clearAndInit();
-        }).dimensions(left + 190, controlY + 50, 185, 20).build());
+        }).dimensions(left, controlY + 75, 185, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Volume: " + Math.round(config.soundVolume * 100) + "%  [+]"), b -> {
             config.soundVolume = Math.min(1f, config.soundVolume + 0.1f);
             ConfigManager.save(); clearAndInit();
-        }).dimensions(left, controlY + 75, 185, 20).build());
+        }).dimensions(left + 190, controlY + 75, 185, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Test alert sound"), b -> SoundManager.playTest())
-                .dimensions(left + 190, controlY + 75, 185, 20).build());
+                .dimensions(left, controlY + 100, 185, 20).build());
 
         addDrawableChild(ButtonWidget.builder(Text.literal("Manage seed candidates"), b -> {
             if (client != null) client.setScreen(new SeedCandidateScreen(this));
@@ -82,7 +85,7 @@ public final class SettingsScreen extends Screen {
         for (String key : config.weights.keySet()) {
             final String weightKey = key;
             int wx = width / 2 - 190 + (weightIndex % 2) * 200;
-            int wy = 316 + (weightIndex / 2) * 22;
+            int wy = 346 + (weightIndex / 2) * 22;
             addDrawableChild(ButtonWidget.builder(Text.literal("-"), b -> {
                 config.weights.put(weightKey, Math.max(0, config.weights.getOrDefault(weightKey, 0) - 1));
                 ConfigManager.save(); clearAndInit();
@@ -127,12 +130,12 @@ public final class SettingsScreen extends Screen {
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.literal("Rebind all BaseFinder keys in Options > Controls > BaseFinder"),
                 width / 2, 34, 0xAAAAAA);
-        context.drawTextWithShadow(textRenderer, Text.literal("Scoring weights (click +/- to adjust):"), width / 2 - 190, 300, 0xFFFFFF);
+        context.drawTextWithShadow(textRenderer, Text.literal("Scoring weights (click +/- to adjust):"), width / 2 - 190, 330, 0xFFFFFF);
         int i = 0;
         for (Map.Entry<String, Integer> entry : config.weights.entrySet()) {
             final String key = entry.getKey();
             int x = width / 2 - 190 + (i % 2) * 200;
-            int y = 316 + (i / 2) * 22;
+            int y = 346 + (i / 2) * 22;
             context.drawTextWithShadow(textRenderer, Text.literal(key + ": " + entry.getValue()), x, y + 5, 0xDDDDDD);
             i++;
         }
