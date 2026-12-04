@@ -111,7 +111,7 @@ public final class SettingsScreen extends Screen {
             setter.accept(!getter.get());
             ConfigManager.save();
             if (getter.get() && (label.equals("Terrain scanner") || label.equals("Structure detector") || label.equals("Portal tracker"))) ClientChunkScanner.refreshLoadedChunks();
-            if (label.equals("Suspicion scoring") && getter.get()) {
+            if (label.equals("Suspicion scoring")) {
                 for (var discovery : DiscoveryManager.all()) SuspicionEngine.rescore(discovery);
                 DiscoveryManager.save();
             }
