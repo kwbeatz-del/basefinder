@@ -109,7 +109,7 @@ public final class DiscoveryScreen extends Screen {
                 Text.literal(d == null ? "Select a discovery above to manage it." :
                         "Selected: " + d.id + " | " + d.status + " | evidence " + d.evidence.size()
                                 + " | " + d.dimension + (d.linkedPortalId.isBlank() ? "" : " | paired portal: " + d.linkedPortalId)
-                                + (d.screenshot.isBlank() ? "" : " | screenshot saved")),
+                                + (d.screenshot.isBlank() ? "" : " | screenshot result stored")),
                 width / 2, 38, 0xBBBBBB);
         super.render(context, mouseX, mouseY, delta);
     }
