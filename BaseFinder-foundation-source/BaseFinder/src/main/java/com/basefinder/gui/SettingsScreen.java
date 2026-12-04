@@ -3,6 +3,7 @@ package com.basefinder.gui;
 import com.basefinder.config.BaseFinderConfig;
 import com.basefinder.config.ConfigManager;
 import com.basefinder.notifications.SoundManager;
+import com.basefinder.scanner.ClientChunkScanner;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -71,6 +72,22 @@ public final class SettingsScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Test alert sound"), b -> SoundManager.playTest())
                 .dimensions(left + 190, controlY + 75, 185, 20).build());
 
+        int weightIndex = 0;
+        for (String key : config.weights.keySet()) {
+            final String weightKey = key;
+            int wx = width / 2 - 190 + (weightIndex % 2) * 200;
+            int wy = 316 + (weightIndex / 2) * 22;
+            addDrawableChild(ButtonWidget.builder(Text.literal("-"), b -> {
+                config.weights.put(weightKey, Math.max(0, config.weights.getOrDefault(weightKey, 0) - 1));
+                ConfigManager.save(); clearAndInit();
+            }).dimensions(wx + 150, wy, 20, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.literal("+"), b -> {
+                config.weights.put(weightKey, Math.min(100, config.weights.getOrDefault(weightKey, 0) + 1));
+                ConfigManager.save(); clearAndInit();
+            }).dimensions(wx + 172, wy, 20, 20).build());
+            weightIndex++;
+        }
+
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), b -> close())
                 .dimensions(width / 2 - 100, height - 32, 200, 20).build());
     }
@@ -79,6 +96,7 @@ public final class SettingsScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal(label + ": " + (getter.get() ? "ON" : "OFF")), b -> {
             setter.accept(!getter.get());
             ConfigManager.save();
+            if (getter.get()) ClientChunkScanner.refreshLoadedChunks();
             clearAndInit();
         }).dimensions(x, y, 185, 20).build());
     }
