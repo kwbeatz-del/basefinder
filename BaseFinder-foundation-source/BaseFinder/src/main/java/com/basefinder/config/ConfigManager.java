@@ -23,16 +23,17 @@ public final class ConfigManager {
             if (Files.exists(PATH)) {
                 BaseFinderConfig loaded = GSON.fromJson(Files.readString(PATH), BaseFinderConfig.class);
                 if (loaded != null) config = loaded;
-                if (config.weights == null) config.weights = BaseFinderConfig.defaultWeights();
             }
         } catch (Exception e) {
             System.err.println("[BaseFinder] Failed to read config, using defaults: " + e);
             config = new BaseFinderConfig();
         }
+        config.sanitize();
         save();
     }
 
     public static void save() {
+        config.sanitize();
         try {
             Files.createDirectories(PATH.getParent());
             Path tmp = PATH.resolveSibling("basefinder.json.tmp");
