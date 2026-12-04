@@ -28,7 +28,7 @@ public final class SoundManager {
     private static SoundEvent resolve(String choice) {
         return switch (choice == null ? "" : choice) {
             case "BASEFINDER_DOUBLE" -> ALERT_VERY_HIGH;
-            case "VANILLA_XP" -> SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP;   // vanilla fallback
+            case "VANILLA_XP" -> SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP;
             default -> ALERT_HIGH;
         };
     }
@@ -45,7 +45,8 @@ public final class SoundManager {
         float vol = Math.max(0f, Math.min(1f, ConfigManager.get().soundVolume));
         if (vol <= 0f) return;
         stopAll();
-        current = PositionedSoundInstance.master(event, 1.0f, vol);
+        // Yarn 1.21.11+build.4 exposes ui(SoundEvent, pitch, volume); master(...) is absent.
+        current = PositionedSoundInstance.ui(event, 1.0f, vol);
         MinecraftClient.getInstance().getSoundManager().play(current);
     }
 
