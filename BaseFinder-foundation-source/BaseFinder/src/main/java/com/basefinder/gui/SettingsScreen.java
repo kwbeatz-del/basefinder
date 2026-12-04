@@ -8,6 +8,7 @@ import com.basefinder.scanner.SuspicionEngine;
 import com.basefinder.database.DiscoveryManager;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.option.ControlsOptionsScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
@@ -81,11 +82,15 @@ public final class SettingsScreen extends Screen {
             if (client != null) client.setScreen(new SeedCandidateScreen(this));
         }).dimensions(left + 190, controlY + 100, 185, 20).build());
 
+        addDrawableChild(ButtonWidget.builder(Text.literal("Rebind hotkeys"), b -> {
+            if (client != null) client.setScreen(new ControlsOptionsScreen(this, client.options));
+        }).dimensions(left, controlY + 125, 185, 20).build());
+
         int weightIndex = 0;
         for (String key : config.weights.keySet()) {
             final String weightKey = key;
             int wx = width / 2 - 190 + (weightIndex % 2) * 200;
-            int wy = 346 + (weightIndex / 2) * 22;
+            int wy = 356 + (weightIndex / 2) * 22;
             addDrawableChild(ButtonWidget.builder(Text.literal("-"), b -> {
                 config.weights.put(weightKey, Math.max(0, config.weights.getOrDefault(weightKey, 0) - 1));
                 ConfigManager.save(); clearAndInit();
@@ -130,12 +135,12 @@ public final class SettingsScreen extends Screen {
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.literal("Rebind all BaseFinder keys in Options > Controls > BaseFinder"),
                 width / 2, 34, 0xAAAAAA);
-        context.drawTextWithShadow(textRenderer, Text.literal("Scoring weights (click +/- to adjust):"), width / 2 - 190, 330, 0xFFFFFF);
+        context.drawTextWithShadow(textRenderer, Text.literal("Scoring weights (click +/- to adjust):"), width / 2 - 190, 340, 0xFFFFFF);
         int i = 0;
         for (Map.Entry<String, Integer> entry : config.weights.entrySet()) {
             final String key = entry.getKey();
             int x = width / 2 - 190 + (i % 2) * 200;
-            int y = 346 + (i / 2) * 22;
+            int y = 356 + (i / 2) * 22;
             context.drawTextWithShadow(textRenderer, Text.literal(key + ": " + entry.getValue()), x, y + 5, 0xDDDDDD);
             i++;
         }
