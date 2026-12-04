@@ -31,12 +31,17 @@ public final class SuspicionEngine {
     private SuspicionEngine() {}
 
     public static void rescore(Discovery d) {
+        if (!ConfigManager.get().suspicionScoring) {
+            d.score = 0;
+            d.confidence = Confidence.LOW.name();
+            return;
+        }
         Set<Observation> distinct = EnumSet.noneOf(Observation.class);
         boolean repeated = false;
         for (String e : d.evidence) {
             try {
                 Observation o = Observation.valueOf(e);
-                if (o == Observation.REPEATED_OBSERVATION) continue;
+                if (o == Observation.REPEATED_OBSERVATION) { repeated = true; continue; }
                 if (!distinct.add(o)) repeated = true;
             } catch (IllegalArgumentException ignored) { /* manual/unknown evidence label */ }
         }

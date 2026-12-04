@@ -14,12 +14,14 @@ public final class DiscoveryManager {
 
     public static void load() {
         DISCOVERIES.clear();
-        DISCOVERIES.addAll(LocalStorage.load());
+        if (ConfigManager.get().investigationHistory) DISCOVERIES.addAll(LocalStorage.load());
     }
 
-    public static List<Discovery> all() { return DISCOVERIES; }
+    public static List<Discovery> all() { return List.copyOf(DISCOVERIES); }
 
-    public static void save() { LocalStorage.saveAsync(new ArrayList<>(DISCOVERIES)); }
+    public static void save() {
+        if (ConfigManager.get().investigationHistory) LocalStorage.saveAsync(new ArrayList<>(DISCOVERIES));
+    }
 
     /** Finds an existing discovery within merge radius in the same dimension, or creates one. */
     public static Discovery findOrCreate(int x, int y, int z, String dimension) {
@@ -38,7 +40,11 @@ public final class DiscoveryManager {
     /** Adds an observation and rescores the discovery. */
     public static Discovery addObservation(int x, int y, int z, String dimension, SuspicionEngine.Observation obs) {
         Discovery d = findOrCreate(x, y, z, dimension);
-        d.evidence.add(obs.name());
+        boolean repeated = d.evidence.contains(obs.name());
+        if (!repeated) d.evidence.add(obs.name());
+        else if (!d.evidence.contains(SuspicionEngine.Observation.REPEATED_OBSERVATION.name())) {
+            d.evidence.add(SuspicionEngine.Observation.REPEATED_OBSERVATION.name());
+        }
         SuspicionEngine.rescore(d);
         save();
         return d;

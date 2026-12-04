@@ -35,7 +35,16 @@ public final class LocalStorage {
         try {
             if (Files.exists(FILE)) {
                 List<Discovery> list = GSON.fromJson(Files.readString(FILE), LIST);
-                if (list != null) return new ArrayList<>(list);
+                if (list != null) {
+                    List<Discovery> normalized = new ArrayList<>();
+                    for (Discovery discovery : list) {
+                        if (discovery != null) {
+                            discovery.normalize();
+                            normalized.add(discovery);
+                        }
+                    }
+                    return normalized;
+                }
             }
         } catch (Exception e) {
             System.err.println("[BaseFinder] Failed to read discoveries: " + e);
