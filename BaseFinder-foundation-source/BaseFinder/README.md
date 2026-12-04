@@ -12,7 +12,7 @@ BaseFinder scans only chunks already delivered to the client, scores heuristic e
 - Discovery scoring with configurable weights, deduplication by evidence type, repeated-observation weighting, confidence tiers, and score cap.
 - Local JSON discovery history with asynchronous disk writes.
 - High / very-high alerts with configurable thresholds, escalation, cooldown, sound selection, and volume.
-- Settings screen (Right Bracket) with feature switches, scoring weights, alert controls, sound test, and a link to candidate-seed notes.
+- Settings screen (Right Bracket) with feature switches, scoring weights, alert controls, sound test, candidate-seed notes, and a direct hotkey-rebind button.
 - Discovery screen (J) with score-sorted records, status cycling, deletion, notes, and explicit screenshot capture.
 - Radar HUD with nearest discoveries, relative direction, distance, and score; F10 toggles HUD visibility.
 - Overworld/Nether portal pairing based on vanilla 8:1 coordinate scaling.
@@ -23,7 +23,7 @@ BaseFinder scans only chunks already delivered to the client, scores heuristic e
 
 BaseFinder does not claim to recover a private multiplayer server seed by itself. Its candidate-seed screen is a local candidate notebook; it does not independently validate or crack candidates.
 
-For actual 1.21.11 seed cracking, BaseFinder has an optional companion launch integration for **SeedCrackerX 2.15.6**. Install the official SeedCrackerX Fabric 1.21.11 release alongside BaseFinder. The BaseFinder candidate screen can open its `/seedcracker gui` command when the companion mod is detected. SeedCrackerX is a separate mod and is not bundled in this JAR.
+For actual 1.21.11 seed cracking, BaseFinder has an optional companion launch integration for **SeedCrackerX 2.15.6**. Install the official SeedCrackerX Fabric 1.21.11 release (2.15.6) and Cloth Config alongside BaseFinder. The BaseFinder candidate screen can open a prefilled `/seedcracker gui` client command when the companion mod is detected; press Enter to run it. SeedCrackerX is a separate mod and is not bundled in this JAR.
 
 Official project and releases: https://github.com/19MisterX98/SeedcrackerX/releases
 
