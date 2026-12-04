@@ -14,9 +14,10 @@ public final class PortalTracker {
 
     public static void observe(Discovery current) {
         if (current == null || !current.evidence.contains(SuspicionEngine.Observation.PORTAL_INFRASTRUCTURE.name())) return;
+        if (!current.linkedPortalId.isBlank()) return;
         List<Discovery> all = DiscoveryManager.all();
         for (Discovery other : all) {
-            if (other == current || other.linkedPortalId.equals(current.id)) continue;
+            if (other == current || !other.linkedPortalId.isBlank()) continue;
             if (!other.evidence.contains(SuspicionEngine.Observation.PORTAL_INFRASTRUCTURE.name())) continue;
             if (!isExpectedPair(current, other)) continue;
             current.linkedPortalId = other.id;
