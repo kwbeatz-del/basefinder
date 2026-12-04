@@ -2,10 +2,14 @@ name: BaseFinder build
 
 on:
   push:
-    branches: [main, "audit/**"]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: basefinder-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
