@@ -47,7 +47,7 @@ public final class BaseFinderHud {
             double dz = d.z - pz;
             double distance = Math.sqrt(dx * dx + dz * dz);
             double bearing = Math.toDegrees(Math.atan2(dx, dz));
-            double relative = normalizeAngle(bearing - mc.player.getYaw());
+            double relative = normalizeAngle(bearing + mc.player.getYaw());
             String direction = direction(relative);
             String label = String.format("%s %s %.0fm  %d/100", direction, d.id, distance, d.score);
             int color = d.score >= 75 ? 0xFFFF5555 : d.score >= 50 ? 0xFFFFAA33 : 0xFFFFFFFF;
