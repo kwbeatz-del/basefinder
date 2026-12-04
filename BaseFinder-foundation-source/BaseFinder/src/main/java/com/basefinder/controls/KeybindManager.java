@@ -27,7 +27,6 @@ public final class KeybindManager {
     private KeybindManager() {}
 
     public static void register() {
-        // NOTE: The keybinding Category API changed in 1.21.9+. If this line fails to compile, send me the error.
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of("basefinder", "main"));
 
         shutdown     = reg("key.basefinder.shutdown",      GLFW.GLFW_KEY_F8, category);
