@@ -80,7 +80,7 @@ public final class KeybindManager {
         var pos = mc.player.getBlockPos();
         String dim = mc.world.getRegistryKey().getValue().toString();
         Discovery d = DiscoveryManager.findOrCreate(pos.getX(), pos.getY(), pos.getZ(), dim);
-        d.evidence.add("MANUAL_SAVE");
+        if (!d.evidence.contains("MANUAL_SAVE")) d.evidence.add("MANUAL_SAVE");
         SuspicionEngine.rescore(d);
         DiscoveryManager.save();
         msg(mc, "Saved " + d.id + " at " + d.x + " " + d.y + " " + d.z + " (score " + d.score + ")");
