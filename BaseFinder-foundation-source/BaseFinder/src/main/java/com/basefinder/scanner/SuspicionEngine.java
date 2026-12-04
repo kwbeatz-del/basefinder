@@ -31,6 +31,11 @@ public final class SuspicionEngine {
     private SuspicionEngine() {}
 
     public static void rescore(Discovery d) {
+        if (!ConfigManager.get().suspicionScoring) {
+            d.score = 0;
+            d.confidence = Confidence.LOW.name();
+            return;
+        }
         Set<Observation> distinct = EnumSet.noneOf(Observation.class);
         boolean repeated = false;
         for (String e : d.evidence) {
