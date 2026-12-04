@@ -120,6 +120,19 @@ public final class SettingsScreen extends Screen {
         }).dimensions(x, y, 185, 20).build());
     }
 
+    private static String shortWeightName(String key) {
+        return switch (key) {
+            case "UNUSUAL_ARRANGEMENT" -> "Arrangement";
+            case "ARTIFICIAL_LIGHTING" -> "Lighting";
+            case "PLAYER_PATH" -> "Paths";
+            case "CROP_FARM" -> "Crops";
+            case "PORTAL_INFRASTRUCTURE" -> "Portals";
+            case "MULTIPLE_BUILDINGS" -> "Structures";
+            case "REPEATED_OBSERVATION" -> "Repeat";
+            default -> key;
+        };
+    }
+
     private static String nextSound(String current) {
         return switch (current) {
             case "BASEFINDER_PING" -> "BASEFINDER_DOUBLE";
@@ -141,7 +154,7 @@ public final class SettingsScreen extends Screen {
             final String key = entry.getKey();
             int x = width / 2 - 190 + (i % 2) * 200;
             int y = 356 + (i / 2) * 22;
-            context.drawTextWithShadow(textRenderer, Text.literal(key + ": " + entry.getValue()), x, y + 5, 0xDDDDDD);
+            context.drawTextWithShadow(textRenderer, Text.literal(shortWeightName(key) + ": " + entry.getValue()), x, y + 5, 0xDDDDDD);
             i++;
         }
         super.render(context, mouseX, mouseY, delta);
