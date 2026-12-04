@@ -11,7 +11,7 @@ import java.nio.file.StandardCopyOption;
 
 public final class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("basefinder.json");
+    private static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("basefinder.json"); }
     private static BaseFinderConfig config = new BaseFinderConfig();
 
     private ConfigManager() {}
@@ -20,8 +20,9 @@ public final class ConfigManager {
 
     public static void load() {
         try {
-            if (Files.exists(PATH)) {
-                BaseFinderConfig loaded = GSON.fromJson(Files.readString(PATH), BaseFinderConfig.class);
+            Path path = path();
+            if (Files.exists(path)) {
+                BaseFinderConfig loaded = GSON.fromJson(Files.readString(path), BaseFinderConfig.class);
                 if (loaded != null) config = loaded;
             }
         } catch (Exception e) {
@@ -35,10 +36,11 @@ public final class ConfigManager {
     public static void save() {
         config.sanitize();
         try {
-            Files.createDirectories(PATH.getParent());
-            Path tmp = PATH.resolveSibling("basefinder.json.tmp");
+            Path path = path();
+            Files.createDirectories(path.getParent());
+            Path tmp = path.resolveSibling("basefinder.json.tmp");
             Files.writeString(tmp, GSON.toJson(config));
-            Files.move(tmp, PATH, StandardCopyOption.REPLACE_EXISTING);
+            Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             System.err.println("[BaseFinder] Failed to save config: " + e);
         }
