@@ -1,0 +1,12 @@
+{
+  "key.category.basefinder.main": "BaseFinder",
+  "key.basefinder.shutdown": "Emergency Shutdown",
+  "key.basefinder.resume": "Resume BaseFinder",
+  "key.basefinder.toggle_hud": "Toggle HUD",
+  "key.basefinder.open_menu": "Open BaseFinder Menu",
+  "key.basefinder.save_location": "Save Current Location",
+  "key.basefinder.open_database": "Open Discovery Database",
+  "key.basefinder.test_sound": "Test Alert Sound",
+  "subtitles.basefinder.alert_high": "BaseFinder: high-confidence discovery",
+  "subtitles.basefinder.alert_very_high": "BaseFinder: very-high-confidence discovery"
+}

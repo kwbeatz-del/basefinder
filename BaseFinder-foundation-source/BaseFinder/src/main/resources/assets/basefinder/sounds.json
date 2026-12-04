@@ -1,0 +1,4 @@
+{
+  "alert_high":      { "sounds": ["basefinder:radar_ping"],   "subtitle": "subtitles.basefinder.alert_high" },
+  "alert_very_high": { "sounds": ["basefinder:radar_double"], "subtitle": "subtitles.basefinder.alert_very_high" }
+}
