@@ -14,12 +14,14 @@ public final class DiscoveryManager {
 
     public static void load() {
         DISCOVERIES.clear();
-        DISCOVERIES.addAll(LocalStorage.load());
+        if (ConfigManager.get().investigationHistory) DISCOVERIES.addAll(LocalStorage.load());
     }
 
     public static List<Discovery> all() { return DISCOVERIES; }
 
-    public static void save() { LocalStorage.saveAsync(new ArrayList<>(DISCOVERIES)); }
+    public static void save() {
+        if (ConfigManager.get().investigationHistory) LocalStorage.saveAsync(new ArrayList<>(DISCOVERIES));
+    }
 
     /** Finds an existing discovery within merge radius in the same dimension, or creates one. */
     public static Discovery findOrCreate(int x, int y, int z, String dimension) {
