@@ -40,7 +40,11 @@ public final class DiscoveryManager {
     /** Adds an observation and rescores the discovery. */
     public static Discovery addObservation(int x, int y, int z, String dimension, SuspicionEngine.Observation obs) {
         Discovery d = findOrCreate(x, y, z, dimension);
-        d.evidence.add(obs.name());
+        boolean repeated = d.evidence.contains(obs.name());
+        if (!repeated) d.evidence.add(obs.name());
+        else if (!d.evidence.contains(SuspicionEngine.Observation.REPEATED_OBSERVATION.name())) {
+            d.evidence.add(SuspicionEngine.Observation.REPEATED_OBSERVATION.name());
+        }
         SuspicionEngine.rescore(d);
         save();
         return d;
