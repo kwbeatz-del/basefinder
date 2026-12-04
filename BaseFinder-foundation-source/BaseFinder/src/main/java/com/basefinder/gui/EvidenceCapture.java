@@ -31,12 +31,12 @@ public final class EvidenceCapture {
         if (client.player == null) return;
         pending = null;
         pendingWorld = null;
-        ScreenshotRecorder.saveScreenshot(client.runDirectory, client.getFramebuffer(), message -> {
+        ScreenshotRecorder.saveScreenshot(client.runDirectory, client.getFramebuffer(), message -> client.execute(() -> {
             discovery.screenshot = message.getString();
             DiscoveryManager.save();
             if (client.player != null) {
                 client.player.sendMessage(Text.literal("BaseFinder: screenshot captured and linked to discovery " + discovery.id), true);
             }
-        });
+        }));
     }
 }
