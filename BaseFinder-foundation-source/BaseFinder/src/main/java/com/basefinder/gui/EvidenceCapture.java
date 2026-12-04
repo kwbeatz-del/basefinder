@@ -35,7 +35,7 @@ public final class EvidenceCapture {
             discovery.screenshot = message.getString();
             DiscoveryManager.save();
             if (client.player != null) {
-                client.player.sendMessage(Text.literal("BaseFinder: screenshot captured and linked to discovery " + discovery.id), true);
+                client.player.sendMessage(Text.literal("BaseFinder screenshot result for " + discovery.id + ": " + message.getString()), true);
             }
         }));
     }
