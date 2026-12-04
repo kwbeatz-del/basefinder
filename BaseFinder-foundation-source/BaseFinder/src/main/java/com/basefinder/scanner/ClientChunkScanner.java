@@ -108,7 +108,7 @@ public final class ClientChunkScanner {
     }
 
     private static boolean anyScannerEnabled(BaseFinderConfig config) {
-        return config.terrainScanner || config.structureDetector || config.portalTracker;
+        return (config.terrainScanner && config.suspicionScoring) || config.structureDetector || config.portalTracker;
     }
 
     /** Queues only chunks already present in the client cache; false prevents chunk requests/generation. */
@@ -152,6 +152,7 @@ public final class ClientChunkScanner {
         private int portalCount, portalX, portalY, portalZ;
         private int utilityCount, utilityX, utilityY, utilityZ;
         private int structureCount;
+        private final Set<String> structureMaterialTypes = new HashSet<>();
 
         private ScanTask(ClientWorld world, WorldChunk chunk, String key) {
             this.world = world;
@@ -215,7 +216,10 @@ public final class ClientChunkScanner {
                             utilityZ += worldZ;
                         }
 
-                        if (isPlayerBuildMaterial(block)) structureCount++;
+                        if (isPlayerBuildMaterial(block)) {
+                            structureCount++;
+                            structureMaterialTypes.add(Registries.BLOCK.getId(block).getPath());
+                        }
                     }
                 }
             }
@@ -241,7 +245,7 @@ public final class ClientChunkScanner {
             if (config.structureDetector && utilityCount >= 3) {
                 record(SuspicionEngine.Observation.UNUSUAL_ARRANGEMENT, utilityX, utilityY, utilityZ, utilityCount);
             }
-            if (config.structureDetector && structureCount >= 100 && utilityCount >= 2) {
+            if (config.structureDetector && structureCount >= 100 && utilityCount >= 2 && structureMaterialTypes.size() >= 3) {
                 record(SuspicionEngine.Observation.MULTIPLE_BUILDINGS, utilityX, utilityY, utilityZ, utilityCount);
             }
         }
