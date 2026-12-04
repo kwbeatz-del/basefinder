@@ -7,7 +7,7 @@ import java.util.List;
 
 /** Plain data object serialized to JSON. Public fields so Gson handles it with no extra setup. */
 public class BaseFinderConfig {
-    // Feature switches (each independent; implementations are wired in later milestones).
+    // Feature switches exposed in the settings screen.
     public boolean terrainScanner = true;
     public boolean structureDetector = true;
     public boolean portalTracker = true;
