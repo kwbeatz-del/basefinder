@@ -10,6 +10,7 @@ import com.basefinder.database.DiscoveryManager;
 import com.basefinder.notifications.DiscoveryNotifier;
 import com.basefinder.notifications.SoundManager;
 import com.basefinder.scanner.SuspicionEngine;
+import com.basefinder.scanner.ClientChunkScanner;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
@@ -53,6 +54,7 @@ public final class KeybindManager {
         }
         while (resume.wasPressed()) {
             MasterToggle.resume();
+            ClientChunkScanner.refreshLoadedChunks();
             msg(mc, "BaseFinder: resumed");
         }
         if (!MasterToggle.isActive() || mc.currentScreen != null) {
