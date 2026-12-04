@@ -41,7 +41,7 @@ public final class SuspicionEngine {
         for (String e : d.evidence) {
             try {
                 Observation o = Observation.valueOf(e);
-                if (o == Observation.REPEATED_OBSERVATION) continue;
+                if (o == Observation.REPEATED_OBSERVATION) { repeated = true; continue; }
                 if (!distinct.add(o)) repeated = true;
             } catch (IllegalArgumentException ignored) { /* manual/unknown evidence label */ }
         }
