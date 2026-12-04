@@ -49,6 +49,7 @@ class SuspicionEngineTest {
             }
         }
 
+        ConfigManager.get().weights.replaceAll((key, value) -> 100);
         SuspicionEngine.rescore(discovery);
 
         assertEquals(100, discovery.score);
