@@ -111,7 +111,8 @@ public final class DiscoveryScreen extends Screen {
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.literal(d == null ? "Select a discovery above to manage it." :
                         "Selected: " + d.id + " | " + d.status + " | evidence " + d.evidence.size()
-                                + " | " + d.dimension + (d.screenshot.isBlank() ? "" : " | screenshot saved")),
+                                + " | " + d.dimension + (d.linkedPortalId.isBlank() ? "" : " | paired portal: " + d.linkedPortalId)
+                                + (d.screenshot.isBlank() ? "" : " | screenshot saved")),
                 width / 2, 38, 0xBBBBBB);
         super.render(context, mouseX, mouseY, delta);
     }
