@@ -4,6 +4,8 @@ import com.basefinder.config.BaseFinderConfig;
 import com.basefinder.config.ConfigManager;
 import com.basefinder.notifications.SoundManager;
 import com.basefinder.scanner.ClientChunkScanner;
+import com.basefinder.scanner.SuspicionEngine;
+import com.basefinder.database.DiscoveryManager;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -33,7 +35,7 @@ public final class SettingsScreen extends Screen {
         addToggle(left, y += 25, "Suspicion scoring", () -> config.suspicionScoring, v -> config.suspicionScoring = v);
         addToggle(left, y += 25, "Radar HUD", () -> config.radar, v -> config.radar = v);
         y = 48;
-        addToggle(right, y, "Candidate seed analysis", () -> config.seedAnalysis, v -> config.seedAnalysis = v);
+        addToggle(right, y, "SeedCrackerX candidate tools", () -> config.seedAnalysis, v -> config.seedAnalysis = v);
         addToggle(right, y += 25, "Evidence screenshots", () -> config.evidenceCamera, v -> config.evidenceCamera = v);
         addToggle(right, y += 25, "Investigation history", () -> config.investigationHistory, v -> config.investigationHistory = v);
         addToggle(right, y += 25, "Sound notifications", () -> config.soundNotifications, v -> config.soundNotifications = v);
@@ -101,6 +103,11 @@ public final class SettingsScreen extends Screen {
             setter.accept(!getter.get());
             ConfigManager.save();
             if (getter.get()) ClientChunkScanner.refreshLoadedChunks();
+            if (label.equals("Suspicion scoring") && getter.get()) {
+                for (var discovery : DiscoveryManager.all()) SuspicionEngine.rescore(discovery);
+                DiscoveryManager.save();
+            }
+            if (label.equals("Investigation history") && getter.get()) DiscoveryManager.load();
             clearAndInit();
         }).dimensions(x, y, 185, 20).build());
     }
