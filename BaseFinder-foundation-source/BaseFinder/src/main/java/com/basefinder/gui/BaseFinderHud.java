@@ -22,6 +22,7 @@ public final class BaseFinderHud {
 
     private static void render(net.minecraft.client.gui.DrawContext context) {
         MinecraftClient mc = MinecraftClient.getInstance();
+        EvidenceCapture.capturePending(mc);
         BaseFinderConfig config = ConfigManager.get();
         if (!MasterToggle.isActive() || !config.hudVisible || !config.radar || mc.player == null || mc.world == null) return;
 
