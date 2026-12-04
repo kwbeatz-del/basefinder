@@ -2,44 +2,54 @@
 
 **Target:** Minecraft Java 1.21.11, Fabric client, Java 21.
 
-BaseFinder scores heuristic evidence in chunks already delivered to the client. It does not prove that a location is a player base.
+BaseFinder scans only chunks already delivered to the client, scores heuristic evidence, records discoveries, and alerts when a configured score threshold is reached. A high score is a lead, not proof that a location is a player base.
 
-## Current repository status
+## Implemented
 
-The initial live scanner is now present, but the complete feature set is **not finished** and the latest scanner commit is still awaiting CI compilation.
-
-### Implemented in source
-- Incremental client chunk scanner using Fabric's client chunk load/unload events.
-- Bounded scan queue and two vertical chunk sections processed per client tick.
-- Heuristics for crop plots, emitted light, dirt paths, Nether portal blocks, utility blocks, and player-build-like materials.
-- Evidence is passed to the suspicion scorer, discovery manager, persistence layer, and high-confidence notifier.
-- JSON configuration with per-feature flags and scoring weights.
+- Incremental scanner for client-loaded chunks, with a bounded queue and two 16-block vertical slices per client tick.
+- Initial heuristics for crop plots, artificial lighting, dirt paths, Nether portal blocks, utility blocks, and clusters of player-build-like materials.
+- Feature switches for terrain scanning, structure detection, portal tracking, suspicion scoring, radar, candidate-seed notes, evidence screenshots, investigation-history persistence, sound, and visual alerts.
+- Discovery scoring with configurable weights, deduplication by evidence type, repeated-observation weighting, confidence tiers, and score cap.
 - Local JSON discovery history with asynchronous disk writes.
-- High / very-high alert sounds and configurable thresholds.
-- Native Minecraft keybinds and master shutdown / resume controls.
-- Manual discovery save.
+- High / very-high alerts with configurable thresholds, escalation, cooldown, sound selection, and volume.
+- Settings screen (Right Bracket) with feature switches, scoring weights, alert controls, sound test, and a link to candidate-seed notes.
+- Discovery screen (J) with score-sorted records, status cycling, deletion, notes, and explicit screenshot capture.
+- Radar HUD with nearest discoveries, relative direction, distance, and score; F10 toggles HUD visibility.
+- Overworld/Nether portal pairing based on vanilla 8:1 coordinate scaling.
+- Native Minecraft keybinds, rebindable through Options > Controls > BaseFinder.
+- Master emergency shutdown / resume (F8 / F9), manual position save (K), and candidate-seed workspace (U).
 
-### Still missing or incomplete
-- Portal pairing across dimensions and portal destination links.
-- More accurate structure segmentation and false-positive controls.
-- A usable settings screen for feature switches, weights, alert thresholds, and sound selection.
-- Discovery database UI, filters, sorting, notes, and status editing.
-- Rendered HUD / radar and on-screen direction/distance indicators.
-- Evidence screenshot capture and attachment to discoveries.
-- Candidate-seed testing against observed terrain.
-- Automated tests and successful CI verification for the scanner commit.
+## Seed cracking
 
-A config field is not proof that its associated feature is implemented. Check the feature audit before treating a setting as operational.
+BaseFinder does not claim to recover a private multiplayer server seed by itself. Its candidate-seed screen is a local candidate notebook; it does not independently validate or crack candidates.
 
-## Scanner behavior and limits
+For actual 1.21.11 seed cracking, BaseFinder has an optional companion launch integration for **SeedCrackerX 2.15.6**. Install the official SeedCrackerX Fabric 1.21.11 release alongside BaseFinder. The BaseFinder candidate screen can open its `/seedcracker gui` command when the companion mod is detected. SeedCrackerX is a separate mod and is not bundled in this JAR.
 
-The scanner only processes client chunks delivered by the server and then loaded into the local client world. It does not request additional chunks, read server files, or see hidden/unloaded chunks. Scanning is incremental to limit per-tick work. Detection thresholds are heuristic and will produce false positives (for example, villages, public farms, and player-built spawn areas).
+Official project and releases: https://github.com/19MisterX98/SeedcrackerX/releases
 
-## Seed analysis limits
+## Scanner limits
 
-A client-only mod cannot simply read a multiplayer server's private world seed. BaseFinder can compare **candidate seeds supplied by the user** against terrain observations already available to the client. It must not claim guaranteed recovery of a server seed from insufficient evidence.
+- The scanner processes only client chunks received and loaded locally. It does not request chunks, inspect unloaded terrain, read server files, or access private server state.
+- Natural structures, villages, public farms, spawn builds, and lighting can create false positives.
+- Portal pairing is approximate and based on the standard Overworld/Nether scale; custom server portal rules may differ.
+- A client-only mod cannot simply read a Paper server's private world seed.
 
-## Build environment
+## Controls
+
+| Key | Action |
+|---|---|
+| F8 | Emergency shutdown |
+| F9 | Resume |
+| F10 | Toggle HUD visibility |
+| Right Bracket | Settings |
+| J | Discovery database |
+| K | Save current player position |
+| U | Candidate-seed workspace |
+| Test Alert Sound | Unbound by default |
+
+All BaseFinder keys can be rebound in **Options > Controls > BaseFinder**.
+
+## Build
 
 - JDK 21
 - Minecraft 1.21.11
@@ -47,24 +57,14 @@ A client-only mod cannot simply read a multiplayer server's private world seed. 
 - Fabric Loader 0.18.4
 - Fabric API 0.141.4+1.21.11
 - Fabric Loom 1.15.5
+- Gradle 9.5.1
 
-The repository currently does not include a Gradle wrapper. From this project directory, with Gradle 9.5.1 installed, run:
+The repository does not currently include a Gradle wrapper. From this project directory:
 
 ```bat
-gradle wrapper --gradle-version 9.5.1
-gradlew.bat clean build
+gradle --no-daemon clean build
 ```
 
-Expected remapped mod JAR: `build\libs\basefinder-0.1.0.jar`.
+Expected remapped JAR: `build\\libs\\basefinder-0.1.0.jar`.
 
-## Controls currently registered
-
-- F8: emergency shutdown.
-- F9: resume.
-- F10: toggle the HUD visibility setting (HUD rendering is not implemented).
-- Right Bracket: placeholder for the settings screen.
-- K: save the current player position.
-- J: placeholder for the discovery database screen.
-- Test Alert Sound: unbound by default; assign it in Options > Controls.
-
-These keybinds are configurable through Minecraft's Controls menu. The in-mod settings screen and custom hotkey editor are not implemented yet.
+CI runs the same clean build and unit tests. A green CI build confirms compilation and tests, not live-server behavior. Test on a disposable world before using on BossSMP.
