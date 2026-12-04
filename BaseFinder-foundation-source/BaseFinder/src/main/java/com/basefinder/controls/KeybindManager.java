@@ -55,9 +55,9 @@ public final class KeybindManager {
             MasterToggle.resume();
             msg(mc, "BaseFinder: resumed");
         }
-        if (!MasterToggle.isActive()) {
+        if (!MasterToggle.isActive() || mc.currentScreen != null) {
             while (toggleHud.wasPressed() || openMenu.wasPressed() || saveLocation.wasPressed()
-                    || openDatabase.wasPressed() || testSound.wasPressed() || openSeedCandidates.wasPressed()) { /* discard presses while shut down */ }
+                    || openDatabase.wasPressed() || testSound.wasPressed() || openSeedCandidates.wasPressed()) { /* discard while inactive or a screen is open */ }
             return;
         }
 
