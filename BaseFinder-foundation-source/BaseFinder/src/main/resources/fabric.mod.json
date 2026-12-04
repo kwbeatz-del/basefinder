@@ -7,10 +7,14 @@
   "authors": ["BaseFinder"],
   "license": "MIT",
   "environment": "client",
-  "entrypoints": { "client": ["com.basefinder.BaseFinderClient"] },
+  "entrypoints": {
+    "client": ["com.basefinder.BaseFinderClient"],
+    "modmenu": ["com.basefinder.integration.BaseFinderModMenu"]
+  },
   "suggests": {
     "seedcrackerx": "*",
-    "cloth-config": "*"
+    "cloth-config": "*",
+    "modmenu": ">=17.0.0-beta.2"
   },
   "depends": {
     "fabricloader": ">=0.18.4",
