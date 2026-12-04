@@ -8,6 +8,10 @@
   "license": "MIT",
   "environment": "client",
   "entrypoints": { "client": ["com.basefinder.BaseFinderClient"] },
+  "suggests": {
+    "seedcrackerx": "*",
+    "cloth-config": "*"
+  },
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "~1.21.11",
