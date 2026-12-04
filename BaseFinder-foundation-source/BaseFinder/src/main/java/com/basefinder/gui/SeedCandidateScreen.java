@@ -84,7 +84,8 @@ public final class SeedCandidateScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Avoid a second blur pass; Minecraft manages screen background blur per frame.
+        context.fill(0, 0, width, height, 0xC0101010);
         context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer, Text.literal(status), width / 2, 40, 0xFFCC55);
         context.drawCenteredTextWithShadow(textRenderer,
