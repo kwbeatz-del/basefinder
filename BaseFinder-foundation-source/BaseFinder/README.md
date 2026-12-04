@@ -49,6 +49,10 @@ Official project and releases: https://github.com/19MisterX98/SeedcrackerX/relea
 
 Use **Rebind hotkeys** in the BaseFinder settings screen, or open **Options > Controls > BaseFinder** directly.
 
+## Install
+
+Place `basefinder-0.1.0.jar` in the client `.minecraft/mods` folder with Fabric Loader 0.18.4+, Fabric API, and Java 21. BaseFinder is client-only; no server plugin or server-side mod is required. For actual seed cracking, install the optional SeedCrackerX companion and Cloth Config separately.
+
 ## Build
 
 - JDK 21
