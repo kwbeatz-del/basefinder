@@ -28,7 +28,6 @@ public final class BaseFinderHud {
 
         String dimension = mc.world.getRegistryKey().getValue().toString();
         double px = mc.player.getX();
-        double py = mc.player.getY();
         double pz = mc.player.getZ();
         List<Discovery> nearby = DiscoveryManager.all().stream()
                 .filter(d -> d.dimension.equals(dimension) && d.status != Discovery.Status.DISMISSED)
