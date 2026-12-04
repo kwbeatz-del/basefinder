@@ -17,7 +17,7 @@ public final class DiscoveryManager {
         if (ConfigManager.get().investigationHistory) DISCOVERIES.addAll(LocalStorage.load());
     }
 
-    public static List<Discovery> all() { return DISCOVERIES; }
+    public static List<Discovery> all() { return List.copyOf(DISCOVERIES); }
 
     public static void save() {
         if (ConfigManager.get().investigationHistory) LocalStorage.saveAsync(new ArrayList<>(DISCOVERIES));
