@@ -47,7 +47,7 @@ Official project and releases: https://github.com/19MisterX98/SeedcrackerX/relea
 | U | Candidate-seed workspace |
 | Test Alert Sound | Unbound by default |
 
-All BaseFinder keys can be rebound in **Options > Controls > BaseFinder**.
+Use **Rebind hotkeys** in the BaseFinder settings screen, or open **Options > Controls > BaseFinder** directly.
 
 ## Build
 
