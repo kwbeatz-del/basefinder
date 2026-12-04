@@ -3,6 +3,7 @@ package com.basefinder.controls;
 import com.basefinder.config.BaseFinderConfig;
 import com.basefinder.gui.DiscoveryScreen;
 import com.basefinder.gui.SettingsScreen;
+import com.basefinder.gui.SeedCandidateScreen;
 import com.basefinder.config.ConfigManager;
 import com.basefinder.database.Discovery;
 import com.basefinder.database.DiscoveryManager;
@@ -20,7 +21,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** All hotkeys are native Minecraft keybindings, so they appear in Options > Controls and are rebindable. */
 public final class KeybindManager {
-    private static KeyBinding shutdown, resume, toggleHud, openMenu, saveLocation, openDatabase, testSound;
+    private static KeyBinding shutdown, resume, toggleHud, openMenu, saveLocation, openDatabase, testSound, openSeedCandidates;
 
     private KeybindManager() {}
 
@@ -35,6 +36,7 @@ public final class KeybindManager {
         saveLocation = reg("key.basefinder.save_location", GLFW.GLFW_KEY_K, category);
         openDatabase = reg("key.basefinder.open_database", GLFW.GLFW_KEY_J, category);
         testSound    = reg("key.basefinder.test_sound",    GLFW.GLFW_KEY_UNKNOWN, category);
+        openSeedCandidates = reg("key.basefinder.seed_candidates", GLFW.GLFW_KEY_U, category);
 
         ClientTickEvents.END_CLIENT_TICK.register(KeybindManager::onTick);
     }
@@ -55,7 +57,7 @@ public final class KeybindManager {
         }
         if (!MasterToggle.isActive()) {
             while (toggleHud.wasPressed() || openMenu.wasPressed() || saveLocation.wasPressed()
-                    || openDatabase.wasPressed() || testSound.wasPressed()) { /* discard presses while shut down */ }
+                    || openDatabase.wasPressed() || testSound.wasPressed() || openSeedCandidates.wasPressed()) { /* discard presses while shut down */ }
             return;
         }
 
@@ -68,6 +70,7 @@ public final class KeybindManager {
         while (openMenu.wasPressed()) mc.setScreen(new SettingsScreen(mc.currentScreen));
         while (openDatabase.wasPressed()) mc.setScreen(new DiscoveryScreen(mc.currentScreen));
         while (testSound.wasPressed()) SoundManager.playTest();
+        while (openSeedCandidates.wasPressed()) mc.setScreen(new SeedCandidateScreen(mc.currentScreen));
         while (saveLocation.wasPressed()) saveCurrentLocation(mc);
     }
 
