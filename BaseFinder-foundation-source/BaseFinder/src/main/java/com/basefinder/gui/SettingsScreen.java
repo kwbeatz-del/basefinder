@@ -72,6 +72,10 @@ public final class SettingsScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Test alert sound"), b -> SoundManager.playTest())
                 .dimensions(left + 190, controlY + 75, 185, 20).build());
 
+        addDrawableChild(ButtonWidget.builder(Text.literal("Manage seed candidates"), b -> {
+            if (client != null) client.setScreen(new SeedCandidateScreen(this));
+        }).dimensions(left + 190, controlY + 100, 185, 20).build());
+
         int weightIndex = 0;
         for (String key : config.weights.keySet()) {
             final String weightKey = key;
