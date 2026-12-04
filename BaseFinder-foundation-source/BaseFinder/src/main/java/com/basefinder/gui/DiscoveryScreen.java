@@ -96,7 +96,7 @@ public final class DiscoveryScreen extends Screen {
             mc.player.sendMessage(Text.literal("BaseFinder: evidence screenshots are disabled in settings."), true);
             return;
         }
-        ScreenshotRecorder.saveScreenshot(mc.runDirectory.toFile(), mc.getFramebuffer(), message -> {
+        ScreenshotRecorder.saveScreenshot(mc.runDirectory, mc.getFramebuffer(), message -> {
             d.screenshot = message.getString();
             DiscoveryManager.save();
             if (mc.player != null) mc.player.sendMessage(Text.literal("BaseFinder: screenshot captured and linked to discovery " + d.id), true);
