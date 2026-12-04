@@ -1,7 +1,9 @@
 package com.basefinder.config;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 
 /** Plain data object serialized to JSON. Public fields so Gson handles it with no extra setup. */
 public class BaseFinderConfig {
@@ -12,6 +14,7 @@ public class BaseFinderConfig {
     public boolean suspicionScoring = true;
     public boolean radar = true;
     public boolean seedAnalysis = true;
+    public List<Long> seedCandidates = new ArrayList<>();
     public boolean evidenceCamera = true;
     public boolean investigationHistory = true;
     public boolean soundNotifications = true;
@@ -39,6 +42,9 @@ public class BaseFinderConfig {
     /** Repairs missing, malformed, or out-of-range values loaded from older/manual JSON edits. */
     public void sanitize() {
         if (weights == null) weights = defaultWeights();
+        if (seedCandidates == null) seedCandidates = new ArrayList<>();
+        seedCandidates.removeIf(value -> value == null);
+        if (seedCandidates.size() > 1000) seedCandidates = new ArrayList<>(seedCandidates.subList(0, 1000));
         Map<String, Integer> merged = defaultWeights();
         for (Map.Entry<String, Integer> entry : weights.entrySet()) {
             if (entry.getKey() != null && entry.getValue() != null) {
