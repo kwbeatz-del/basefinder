@@ -96,7 +96,7 @@ public final class DiscoveryScreen extends Screen {
             mc.player.sendMessage(Text.literal("BaseFinder: evidence screenshots are disabled in settings."), true);
             return;
         }
-        EvidenceCapture.request(d);
+        EvidenceCapture.request(d, mc.world);
         mc.setScreen(parent);
     }
 
