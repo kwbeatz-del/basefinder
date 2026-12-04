@@ -15,6 +15,7 @@ public class Discovery {
     public List<String> evidence = new ArrayList<>();
     public long discoveredAt = System.currentTimeMillis();
     public String screenshot = "";
+    public String linkedPortalId = "";
     public String notes = "";
     public Status status = Status.NEW;
 
@@ -29,6 +30,7 @@ public class Discovery {
         if (confidence == null || confidence.isBlank()) confidence = "LOW";
         if (evidence == null) evidence = new ArrayList<>();
         if (screenshot == null) screenshot = "";
+        if (linkedPortalId == null) linkedPortalId = "";
         if (notes == null) notes = "";
         if (status == null) status = Status.NEW;
         score = Math.max(0, Math.min(100, score));
