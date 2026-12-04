@@ -25,3 +25,11 @@ jobs:
       - name: Build BaseFinder
         working-directory: BaseFinder-foundation-source/BaseFinder
         run: gradle --no-daemon clean build
+
+      - name: Upload build JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: basefinder-1.21.11
+          path: BaseFinder-foundation-source/BaseFinder/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
