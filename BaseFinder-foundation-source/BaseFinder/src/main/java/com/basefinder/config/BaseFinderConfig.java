@@ -81,10 +81,10 @@ public class BaseFinderConfig {
         m.put("UNUSUAL_ARRANGEMENT", 5);
         m.put("ARTIFICIAL_LIGHTING", 5);
         m.put("PLAYER_PATH", 10);
-        m.put("CROP_FARM", 15);
-        m.put("PORTAL_INFRASTRUCTURE", 15);
-        m.put("MULTIPLE_BUILDINGS", 20);
-        m.put("REPEATED_OBSERVATION", 10);
+        m.put("CROP_FARM", 20);
+        m.put("PORTAL_INFRASTRUCTURE", 20);
+        m.put("MULTIPLE_BUILDINGS", 25);
+        m.put("REPEATED_OBSERVATION", 15);
         return m;
     }
 }
